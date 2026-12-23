@@ -1,0 +1,119 @@
+/* Opening film. The canvas draws the scene, while HTML keeps captions sharp. */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  background: transparent;
+}
+canvas {
+  width: 100%;
+  height: 100%;
+  image-rendering: auto;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 6vw 12vh;
+  text-align: center;
+  background: linear-gradient(transparent 48%, #080617e8);
+}
+#sub {
+  font: clamp(0.9rem, 1.5vw, 1.3rem) Mono;
+  margin-top: 12px;
+}
+#skip {
+  position: absolute;
+  right: 4vw;
+  top: 4vh;
+}
+#progress {
+  position: absolute;
+  bottom: 0;
+  background: var(--gold);
+  height: 4px;
+}
+
+/* The circle used by revealSection in room.js. */
+#iris {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #100f21;
+}
+
+/* Scrolling, lamp, game range and object highlights. */
+html {
+  scroll-behavior: smooth;
+}
+#art {
+  transition: filter 0.6s;
+}
+.range b {
+  transition: 0.25s;
+}
+#spots path {
+  transition:
+    stroke 0.16s,
+    fill 0.16s,
+    filter 0.16s;
+}
+
+/* The JavaScript also checks this preference before starting the film or a room transition. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+.skillGrid svg {
+  transition:
+    transform 0.2s,
+    filter 0.2s;
+}
+
+/* Only the live room shows through as the last scene settles. */
+body:has(#intro:not([hidden])) #hero :is(header, footer) {
+  visibility: hidden;
+}
+#line {
+  max-width: 26ch;
+  text-wrap: balance;
+  font-size: clamp(2rem, min(5.2vw, 8vh), 6rem);
+}
+#sub:empty {
+  display: none;
+}
+.signature .scene {
+  justify-content: center;
+  padding: 0 5vw;
+  background: #100c2299;
+}
+.signature #line {
+  font-size: clamp(2.8rem, 8vw, 9rem);
+  animation: arrive 0.55s both;
+}
+.signature #sub {
+  animation: arrive 0.8s 0.6s both;
+  text-wrap: balance;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signature :is(#line, #sub) {
+    animation: none;
+  }
+}

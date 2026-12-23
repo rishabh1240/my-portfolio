@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#100f21" />
+    <title>Rishabh Agrawal • My Room</title>
+    <meta
+      name="description"
+      content="Step inside Rishabh Agrawal’s room. Competitive programming, projects, camp stories and music from Ranchi to Bengaluru."
+    />
+    <link rel="preload" href="room.png" as="image" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="animations.css" />
+    <link rel="stylesheet" href="responsive.css" />
+    <!-- defer waits until the HTML is ready. Load the song data before the player
+     and keep main.js last because it starts every feature. -->
+    <script defer src="songs.js"></script>
+    <script defer src="music.js"></script>
+    <script defer src="game.js"></script>
+    <script defer src="room.js"></script>
+    <script defer src="intro.js"></script>
+    <script defer src="skills.js"></script>
+    <script defer src="main.js"></script>
+  </head>
+  <body>
+    <!-- The room and the stories below it share one scrollable page. -->
+    <main id="home">
+      <section id="hero">
+        <div id="view">
+          <div id="room">
+            <img
+              id="art"
+              src="room.png"
+              alt="Sunset over Bengaluru through my bedroom window. A cricket jersey reading 124 RISHABH hangs above a desk with two screens, headphones and a camp lanyard."
+            />
+            <img class="album" src="album.jpg" alt="" />
+            <img class="pin one" src="photos/11.webp" alt="" />
+            <img class="pin two" src="photos/boardroom.webp" alt="" />
+
+            <img class="snapshot sky" src="photos/sky.webp" alt="" />
+            <img class="snapshot trees" src="photos/trees.webp" alt="" />
+            <!-- room.js draws the clickable outlines over room.png using this coordinate grid. -->
+            <svg
+              id="spots"
+              viewBox="0 0 1000 563"
+              preserveAspectRatio="none"
+              aria-label="Explore my room"
+            ></svg>
+            <div id="hint" aria-hidden="true"></div>
+          </div>
+        </div>
+        <header>
+          <button id="profile"><img src="photos/5.webp" alt="" />About me</button>
+          <nav>
+            <a href="#journey">My story</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#achievements">Achievements</a>
+            <a href="#camp">Camp</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <div>
+            <button id="hints" aria-label="Show interactive objects" aria-pressed="false">
+              Hints
+            </button>
+            <button id="menu"><i></i>Room index</button>
+          </div>
+        </header>
+        <footer>
+          <div>
+            <h1>RISHABH AGRAWAL</h1>
+            <p>Currently somewhere between curiosity and ambition.</p>
+          </div>
+          <a class="explore" href="#about"><span class="mouse"></span>Scroll for my story</a>
+          <div class="tools">
+            <button id="replay" aria-label="Replay intro">↻ <span>Replay intro</span></button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- Room destinations use these section IDs. Keep each ID unique. -->
+      <div id="pages">
+        <section id="about" class="spread">
+          <figure class="portrait">
+            <img src="photos/rishabh.webp" alt="Rishabh Agrawal" />
+            <figcaption>Rishabh Agrawal · Bengaluru</figcaption>
+          </figure>
+          <div>
+            <small>About me</small>
+            <h2>Hey, I’m Rishabh.</h2>
+            <p class="lead">
+              Born and brought up in Ranchi, Jharkhand, I’m currently based in Bengaluru,
+              pursuing Computer Science with a specialisation in Artificial Intelligence and
+              Machine Learning at Newton School of Technology.
+            </p>
+            <p>
+              I’ve always been someone who gets a little too invested in things I genuinely
+              enjoy. Whether it’s competitive programming, cricket or Desi Hip Hop, once
+              something catches my interest, I’m probably going to spend an unreasonable amount
+              of time learning everything I can about it.
+            </p>
+            <p>
+              I’m naturally competitive when it comes to things I’m passionate about. I also
+              enjoy taking responsibility, helping people around me and working my way through
+              situations where there’s a lot happening at once.
+            </p>
+            <p>
+              I’m still figuring out how to be more consistent, manage my time better and
+              become the kind of leader I’d personally want to work with.
+            </p>
+            <div class="links">
+              <a href="https://github.com/rishabh1240">GitHub</a>
+              <a href="https://www.linkedin.com/in/rishabhagrawal124/">LinkedIn</a>
+              <a href="Rishabh-Agrawal-Resume.pdf" target="_blank" rel="noopener">View résumé</a>
+              <a href="#contact">Get in touch</a>
+            </div>
+          </div>
+        </section>
+        <div class="paper">
+          <section id="journey" class="spread">
+            <div class="sticky">
+              <small>My story</small>
+              <h2>The story so far.</h2>
+              <blockquote>“I’ll do what I like and see where it takes me.”</blockquote>
+            </div>
+            <div class="timeline">
+              <article>
+                <small>Chapter 01 · St. Thomas School, Ranchi<br />ICSE · Class X</small>
+                <h3>A much-needed reality check.</h3>
+                <p>
+                  Growing up, I was never the most consistent student academically. I even
+                  managed to fail a subject in one of my Class 6 examinations. Then came
+                  lockdown, and like a lot of people, I spent two years doing pretty much
+                  everything except making progress.
+                </p>
+                <p>
+                  My first examination after lockdown in Class 9 was probably the biggest
+                  reality check I had ever received. It was the worst I had performed
+                  academically, and somewhere deep down, I knew I was capable of doing much
+                  better.
+                </p>
+                <p>
+                  Things gradually started falling into place. I improved with every
+                  examination, developed a genuine interest in Mathematics and Computer
+                  Applications, and discovered that writing Java programs was something I
+                  actually enjoyed doing.
+                </p>
+                <p>
+                  By the end of Class 10, I had scored around 94% overall, with 94 in
+                  Mathematics and a perfect 100 in Computer Applications.
+                </p>
+                <p>Quite a comeback, considering where I started.</p>
+              </article>
+              <article>
+                <small>Chapter 02 · Delhi Public School, Ranchi<br />CBSE · Class XII</small>
+                <h3>A change of schools, boards and programming languages.</h3>
+                <p>
+                  From ICSE to CBSE, Java to Python, and a completely different environment,
+                  quite a few things changed after Class 10.
+                </p>
+                <p>
+                  My academic performance throughout Classes 11 and 12 was fairly average,
+                  usually somewhere around 70–75%. I found myself dedicating considerably more
+                  time to Mathematics and Computer Science than the other subjects. My report
+                  cards could probably tell you the same thing.
+                </p>
+                <p>
+                  I eventually finished Class 12 with 88% overall and 95 in Computer Science.
+                </p>
+                <p>
+                  While a lot of people around me seemed to have their futures planned out, I
+                  never really had a particular ambition or a specific career in mind. There
+                  was just one thought that stayed with me.
+                </p>
+                <p><em>Let’s do what I like and see where it takes me.</em></p>
+              </article>
+              <article>
+                <small
+                  >Chapter 03 · Newton School of Technology, Bengaluru<br />August 2026 —
+                  Present</small
+                >
+                <h3>A new city and a lot of firsts.</h3>
+                <p>
+                  Having spent my entire life in Ranchi, moving to Bengaluru was probably the
+                  biggest change I had experienced. A new city, new people, a completely
+                  different environment and, for the first time, living away from home.
+                </p>
+                <p>
+                  When I came across Newton School of Technology, what caught my attention was
+                  its approach towards education. I wanted to spend my college years learning
+                  things I was genuinely interested in and getting practical exposure right
+                  from the beginning. NST felt like the right place for that.
+                </p>
+                <p>
+                  My first semester has been quite an experience. From discovering my love for
+                  competitive programming to participating in hackathons, attending ICPC
+                  training and helping organise a programming camp, I’ve had opportunities I
+                  wouldn’t have imagined a few months earlier.
+                </p>
+                <p>
+                  I’ve also realised how much there is to learn, how important it is to stay
+                  grounded and how easily time can slip away when nobody is telling you what to
+                  do with it.
+                </p>
+                <p>
+                  There’s a lot I could have done better in my first semester, and even more
+                  that I’d like to explore in the coming ones. But for someone who came here
+                  with no elaborate plan, I’d say it’s been a pretty interesting start.
+                </p>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <!-- game.js updates the form, range bar and feedback in this section. -->
+        <section id="cp" class="spread">
+          <div>
+            <small>Competitive programming</small>
+            <h2>Just one more problem.</h2>
+            <p>
+              Competitive programming came quite naturally to me. I’ve always enjoyed
+              Mathematics and logical reasoning, and there’s something particularly satisfying
+              about coming up with a solution entirely on my own.
+            </p>
+            <p>
+              I could spend an hour brainstorming a single problem without looking at a hint or
+              an editorial. And honestly, if someone around me solves it before I do, that just
+              makes me want to solve it even more.
+            </p>
+            <p>
+              My first semester introduced me to a much larger competitive programming
+              community. I attended the ICPC training camp and participated in the prelims.
+              Although the prelims didn’t quite go as expected, the entire experience made me
+              even more interested in exploring competitive programming.
+            </p>
+            <p>
+              One of the highlights of my first semester was
+              <strong>Go For Gold – Winter Camp</strong>. Being a part of the organising
+              committee gave me an opportunity to interact with some of the finest competitive
+              programmers in India and beyond. I spent an entire week around people with years
+              of experience in competitive programming, getting to know them, listening to
+              their experiences and learning from their perspectives. For someone who had only
+              recently started exploring the field, I couldn’t have asked for a better
+              experience.
+            </p>
+            <p>
+              I’m currently working on becoming more consistent with my practice, exploring
+              different algorithms and improving my problem-solving abilities.
+            </p>
+            <p class="lead">
+              The satisfaction of seeing that green
+              <strong class="accepted">Accepted</strong> after an hour of brainstorming is
+              something else.
+            </p>
+            <div class="links">
+              <a href="https://codeforces.com/profile/rishabh124">Codeforces · rishabh124</a>
+              <a href="https://leetcode.com/u/rishabh1240/">LeetCode · rishabh1240</a>
+            </div>
+          </div>
+          <div class="terminal">
+            <small>Try a problem · Binary search</small>
+            <h3>Think you can beat binary search?</h3>
+            <p>I’ve picked a number between 1 and 124. You have seven guesses to find it.</p>
+            <div class="range"><b></b></div>
+            <output id="bounds">1 – 124</output>
+            <form>
+              <input
+                type="number"
+                min="1"
+                max="124"
+                required
+                aria-label="Your guess"
+                placeholder="Guess"
+              /><button>Submit</button>
+            </form>
+            <p aria-live="polite" id="response">Choose wisely.</p>
+            <div id="result" class="verdict" hidden></div>
+            <button id="reset">Start again</button>
+          </div>
+        </section>
+        <section id="skills">
+          <small>Skills</small>
+          <h2>Things I’ve picked up along the way.</h2>
+          <p class="lead">
+            Some things I learnt in classrooms, some while building projects, and others simply
+            because I was curious enough to figure them out myself.
+          </p>
+          <!-- See skills.js for the skill names and pixel icons. -->
+          <div id="skillGroups"></div>
+          <div class="twins">
+            <article>
+              <h3>Beyond the Keyboard</h3>
+              <p>
+                Leadership, operations, event management, hospitality and team coordination.
+              </p>
+            </article>
+            <article>
+              <h3>Currently Exploring</h3>
+              <p>Open source, MongoDB and AI-assisted development.</p>
+            </article>
+          </div>
+        </section>
+        <section id="projects">
+          <small>Selected work</small>
+          <h2>A little bit of building.</h2>
+          <p class="lead">Every project here introduced me to something I hadn’t worked with before.</p>
+          <div class="links">
+            <a href="#kyrenis">Kyrenis</a>
+            <a href="#llm-pipeline">LLM Pipeline Explorer</a>
+            <a href="#room-project">Portfolio</a>
+          </div>
+          <div id="kyrenis" class="spread feature">
+            <div>
+              <img
+                loading="lazy"
+                src="photos/kyrenis.webp"
+                width="1254"
+                height="1254"
+                alt="Kyrenis logo. Scan, verify, trust."
+              /><small>Vanguard · Team Cypher · First place</small>
+            </div>
+            <div>
+              <h3>Kyrenis</h3>
+              <p class="lead">My first hackathon, before my first day of college.</p>
+              <p>
+                Before I even stepped onto campus, I found myself participating in a week-long
+                online hackathon organised by Newton School of Technology.
+              </p>
+              <p>
+                Our team, Cypher, worked on Kyrenis, a pharmaceutical verification platform
+                built around a simple question. How do you know whether the medicine you’re
+                buying is genuine?
+              </p>
+              <p>
+                We explored the idea of allowing users to scan medicines and verify their
+                batch details and expiry dates against records provided by pharmaceutical
+                companies.
+              </p>
+              <p>
+                For me, almost everything about that week was new. It was my first experience
+                building a website with a team, working with GitHub and understanding how a
+                shared codebase works. I experimented with AI-assisted development and prompt
+                engineering, made changes to the code manually and got introduced to MongoDB
+                and how databases work.
+              </p>
+              <p>
+                There were quite a few moments when I had absolutely no idea what I was doing,
+                but figuring things out together was probably the most enjoyable part of the
+                entire experience.
+              </p>
+              <p>
+                <strong>And somehow, our very first hackathon ended with a first-place
+                finish.</strong>
+              </p>
+              <a href="https://github.com/rishabh1240/Kyrenis">Explore Kyrenis on GitHub</a>
+            </div>
+          </div>
+          <figure class="build">
+            <img
+              loading="lazy"
+              width="1600"
+              height="950"
+              src="photos/build-week.webp"
+              alt="Kyrenis contact page code open beside a video call with my team"
+            />
+            <figcaption>Building Kyrenis with Team Cypher during Vanguard.</figcaption>
+          </figure>
+          <div class="twins">
+            <article id="llm-pipeline">
+              <small>SNAI Lab · Interactive demonstration</small>
+              <h3>LLM Pipeline Explorer</h3>
+              <p class="lead">What happens after you hit enter?</p>
+              <p>
+                We use language models almost every day, but I was curious about what actually
+                happens between typing a prompt and receiving a response.
+              </p>
+              <p>
+                As part of my SNAI lab, I built a small interactive demonstration to explore
+                the different stages of an LLM pipeline and understand the process visually.
+              </p>
+              <p>
+                It was a relatively simple project, but one that helped me understand
+                something I’d previously only interacted with as a user.
+              </p>
+              <div class="links">
+                <a href="https://llm-pipeline-explorer-two-taupe.vercel.app/" target="_blank" rel="noopener">Try the explorer</a>
+                <a href="https://github.com/rishabh1240/llm-pipeline-explorer" target="_blank" rel="noopener">View on GitHub</a>
+              </div>
+            </article>
+            <article id="room-project">
+              <small>HTML · CSS · JavaScript</small>
+              <h3>This portfolio</h3>
+              <p class="lead">You’re already inside this one.</p>
+              <p>
+                My first portfolio was fairly straightforward. A little introduction, a few
+                projects and some links.
+              </p>
+              <p>
+                When I decided to build another one, I wanted someone visiting it to get a
+                sense of who I am beyond my academics and the things I’ve built.
+              </p>
+              <p>
+                That’s how the idea of an interactive room came about.
+              </p>
+              <p>
+                The jersey, the music, the photographs on the wall, the certificates and even
+                the lanyard hanging from the chair — almost everything in this room has a
+                story behind it.
+              </p>
+              <p>
+                The website itself became an experiment in storytelling, illustration,
+                animation and interactive web design, built using vanilla HTML, CSS and
+                JavaScript with the help of AI.
+              </p>
+              <p>
+                <strong>And knowing me, I’ll probably still be making changes to it when
+                you’re reading this.</strong>
+              </p>
+              <div class="links">
+                <a id="portfolio-source" hidden target="_blank" rel="noopener">View on GitHub</a>
+                <a href="https://github.com/rishabh1240/my-portfolio" target="_blank" rel="noopener">First portfolio on GitHub</a>
+              </div>
+            </article>
+          </div>
+        </section>
+        <div class="paper">
+          <section id="achievements">
+            <small>Milestones</small>
+            <h2>A little progress worth celebrating.</h2>
+            <p class="lead">Things I’m proud of, experiences I’ve learnt from and moments I’d happily relive.</p>
+            <div class="spread award">
+              <img
+                loading="lazy"
+                src="photos/7.webp"
+                width="1280"
+                height="960"
+                alt="Certificate of Merit from DPS Ranchi"
+              />
+              <article>
+                <small>ALGNITE · The CodeQuest · 22 August 2025</small>
+                <h3>Beyond the computer science classroom.</h3>
+                <p class="result">Delhi Public School, Ranchi · Certificate of Merit</p>
+                <p>
+                  By the time I was in Class 12, programming had already been a part of my
+                  academics for quite a few years. From learning Java at St. Thomas to
+                  switching to Python at DPS, Computer Science had become one of the subjects
+                  I genuinely enjoyed.
+                </p>
+                <p>
+                  ALGNITE, organised by Quantum Crafters, the IT club of DPS Ranchi, gave me
+                  an opportunity to take that interest a little beyond the classroom.
+                </p>
+                <p>
+                  I participated in The CodeQuest, a single round of competitive programming
+                  held at our school. We competed in pairs, and my teammate and I earned a
+                  Certificate of Merit.
+                </p>
+                <p>
+                  Looking back, it’s interesting how something that started as a school
+                  subject has now become such a significant part of my college life.
+                </p>
+              </article>
+            </div>
+            <div class="spread award">
+              <img
+                loading="lazy"
+                src="photos/9.webp"
+                width="1600"
+                height="900"
+                alt="Team Cypher, Vanguard winners"
+              />
+              <article>
+                <small>Vanguard · Newton School of Technology</small>
+                <h3>College hadn’t even started yet.</h3>
+                <p class="result"><span class="medal" aria-hidden="true"></span>First place · Team Cypher</p>
+                <p>
+                  I hadn’t attended my first college lecture, stepped onto campus or even met
+                  any of my teammates before the event.
+                </p>
+                <p>
+                  Vanguard was my first hackathon, a week-long online building experience
+                  where four people who barely knew each other came together to build Kyrenis.
+                </p>
+                <p>
+                  There was a lot of experimenting, figuring things out as we went and
+                  learning from one another. Almost everything about the experience was new to
+                  me, which made it even more exciting.
+                </p>
+                <p>
+                  And then came the results. <strong>We had won.</strong>
+                </p>
+                <p>
+                  Honestly, I was just as surprised as I was excited. Winning my very first
+                  hackathon with people I’d only just met was something I hadn’t seen coming.
+                </p>
+                <p>
+                  I don’t think I could have asked for a better introduction to college life.
+                </p>
+              </article>
+            </div>
+            <div class="spread award">
+              <img
+                loading="lazy"
+                src="photos/8.webp"
+                width="1280"
+                height="960"
+                alt="CodeRush second runner-up certificate"
+              />
+              <article>
+                <small>CodeRush · Cluster One · 11 September 2026</small>
+                <h3>Four out of five.</h3>
+                <p class="result"><span class="medal bronze" aria-hidden="true"></span>Third place · S-VYASA</p>
+                <p>
+                  It had barely been a month since I moved to Bengaluru when I participated in
+                  CodeRush, a competitive programming contest organised by Cluster One at
+                  S-VYASA.
+                </p>
+                <p>
+                  I’ve always been a little too competitive about things I genuinely enjoy.
+                  And when you’re trying to solve a problem while watching someone else get an
+                  Accepted verdict before you, that side of me comes out pretty quickly.
+                </p>
+                <p>
+                  I managed to solve four out of the five problems and secured third place.
+                </p>
+                <p>
+                  Somewhere around this time, I started realising just how much I enjoyed
+                  competitive programming. The pressure of the clock, the frustration of
+                  getting stuck and the satisfaction of finally figuring something out were
+                  all things I wanted to experience more often.
+                </p>
+                <p>
+                  <strong>I’m still figuring out the consistency part, though.</strong>
+                </p>
+              </article>
+            </div>
+            <div class="spread award">
+              <img loading="lazy" src="photos/algosstrike.png" width="1920" height="1359"
+                alt="Rishabh Agrawal’s AlgoSSTrike participation certificate from Scaler School of Technology" />
+              <article>
+                <small>AlgoSSTrike · Yugaantar · 28 November 2026</small>
+                <h3>First semester. Same contest as the seniors.</h3>
+                <p class="result">Scaler School of Technology, Bengaluru · Participation</p>
+                <p>
+                  I was still in my first semester of college when I found myself competing
+                  against students who were already in their third and fourth years.
+                </p>
+                <p>
+                  AlgoSSTrike was an offline competitive programming competition organised as
+                  part of Yugaantar 2026 at Scaler School of Technology, Bengaluru.
+                </p>
+                <p>
+                  There’s something about competing offline that makes the whole experience so
+                  much more exciting. Being in a room full of people who share the same
+                  passion for problem-solving, each with their own level of experience and
+                  approach, was something I genuinely enjoyed.
+                </p>
+                <p>
+                  It also gave me a better understanding of how much there is for me to learn
+                  and how far I can take competitive programming if I put in the time and
+                  effort.
+                </p>
+                <p>
+                  <strong>I want to carry that energy forward, compete more often and see how
+                  far I can go.</strong>
+                </p>
+                <a href="https://yugaantar.org/certificates/m576bs4nld8j4kbyq06b9jekbl8h7spn">Verify certificate</a>
+              </article>
+            </div>
+          </section>
+        </div>
+        <section id="camp">
+          <small>Go For Gold · Winter Camp · Third edition</small>
+          <h2>Seven days I’d happily live again.</h2>
+          <small>12–18 December 2026 · NST Bengaluru</small>
+          <p class="lead">Somewhere between organising a competitive programming camp and interacting with some of India’s finest competitive programmers, I found one of my favourite college memories.</p>
+          <h3>I was barely a semester into college.</h3>
+          <p>When I first got involved with Go For Gold, I had no idea how much of my time and energy the next few days were going to take up. Our seniors had their end-semester exams, so a lot of the responsibility fell to us juniors.</p>
+          <p>I’d only recently started taking competitive programming seriously. Now I was helping run a camp for people I was excited to learn from. It turned into one of the busiest weeks of my college life so far.</p>
+          <figure id="boardroom">
+            <img
+              loading="lazy"
+              src="photos/boardroom.webp"
+              width="2048"
+              height="1153"
+              alt="Organising team gathered in the boardroom"
+            />
+            <figcaption>
+              With the Winter Camp team in our boardroom at NST Bengaluru.
+            </figcaption>
+          </figure>
+          <article class="spread campDesign" id="camp-designs">
+            <figure class="badge">
+              <img
+                loading="lazy"
+                src="photos/volunteer-id.png"
+                width="1350"
+                height="2000"
+                alt="Volunteer ID with a pixel-art camp mascot and space for a name and assigned mission"
+              />
+              <figcaption>Volunteer ID · Front</figcaption>
+            </figure>
+            <div>
+              <small>Designed in Figma</small>
+              <h3>From a Figma canvas to something people actually wore.</h3>
+              <p>Before camp began, I designed the ID cards and lanyards. I also tried my hand at the official T-shirts. That design got rejected because it wouldn’t print well.</p>
+              <p>On screen, a couple of millimetres barely seemed worth thinking about. On a printed badge, that was enough to cut into someone’s name. I started paying a lot more attention to margins, alignment and how far the background extended past the edges.</p>
+              <p>Then I got to see people walking around campus wearing something I’d spent hours working on.</p>
+              <figure>
+                <img
+                  loading="lazy"
+                  src="photos/camp-strap.svg"
+                  width="3054"
+                  height="540"
+                  alt="Blue and gold Go For Gold lanyard with the Winter Camp logo"
+                />
+                <figcaption>Go For Gold – Winter Camp · Lanyard</figcaption>
+              </figure>
+            </div>
+          </article>
+          <div class="spread field">
+            <div>
+              <small>Behind the scenes</small>
+              <h3>At some point, I was doing a little bit of everything.</h3>
+              <p>I wasn’t officially the camp lead, but I took on many of the responsibilities that came with the role, particularly operations and hospitality.</p>
+              <p>I knew who was staying where, which bus they needed to catch and when we were serving lunch. I also managed the official participant community, so whenever a plan changed, I was usually the one sending out the update.</p>
+              <p>And somewhere in between all of this, I realised how much I enjoyed having so many things happening around me at once.</p>
+              <p class="lead">I genuinely enjoy being the person people can count on when there’s a lot going on.</p>
+            </div>
+            <figure>
+              <img
+                loading="lazy"
+                src="photos/2.webp"
+                width="720"
+                height="1280"
+                alt="A laptop running the camp spreadsheet in front of a full classroom"
+              />
+              <figcaption>
+                Keeping track of the camp from the back of the contest room.
+              </figcaption>
+            </figure>
+          </div>
+          <div class="spread field">
+            <div>
+              <small>The people</small>
+              <h3>A room full of people I could learn from.</h3>
+              <p>This was probably my favourite part of the entire experience.</p>
+              <p>For a week, I shared a room with Ashwin sir, Deepak Gaur sir, AmirReza Pourakhavan from Iran and several other competitive programming experts. I also got to meet Mohan Nellore and Anirudh Nellore.</p>
+              <p>Having just gone through the ICPC prelims myself, I loved getting to talk to ICPC participants about their own journeys. I was still figuring out how to practise regularly, and here I was, spending a week with people who’d already come so far.</p>
+              <p>One thing I definitely didn’t expect to be doing that week was showing Harsh Priyam sir around the NST Bengaluru campus while he filmed a video for Vedantu.</p>
+            </div>
+
+            <!-- main.js builds the camp gallery from its photo list. -->
+            <div id="memories"><div class="gallery"></div></div>
+          </div>
+          <div class="spread recognition">
+            <img
+              loading="lazy"
+              src="photos/raaj-patre.webp"
+              width="1240"
+              height="1547"
+              alt="Raaj Patre’s LinkedIn post recognising Sk Izaz Ahmed and Rishabh Agrawal for multitasking during camp"
+            />
+            <div>
+              <small>A little appreciation</small>
+              <h3>I still don’t know how to react to compliments.</h3>
+              <p>I’ve always been more comfortable working behind the scenes. I enjoy taking responsibility and getting things done, but I never quite know what to say when someone appreciates me for it.</p>
+              <p>Towards the end of the camp, the organising committee, faculty and people I’d worked with all week took the time to thank me. They’d seen exactly what went into those seven days. That’s why I saved Raaj bhaiya’s post.</p>
+              <blockquote>
+                “Special cheers to Sk Izaz Ahmed &amp; Rishabh Agrawal, Boys been multitasking
+                like crazy”
+              </blockquote>
+              <p>Raaj Patre · Camp tech lead</p>
+              <a
+                id="read-post"
+                class="chip"
+                href="https://lnkd.in/p/gZrsS6cC"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Read the full post</a
+              >
+            </div>
+          </div>
+          <div class="camp-ending">
+            <p>Seven days, countless conversations, a lot of running around and some genuinely wonderful people.</p>
+            <p class="lead">If someone asked me whether I’d take up all those responsibilities again, knowing exactly how hectic the week was going to be, my answer would still be yes.</p>
+          </div>
+        </section>
+        <section id="music">
+          <small>Outside contests</small>
+          <h2>What’s in my headphones?</h2>
+          <div class="spread">
+            <div>
+              <div class="record">
+                <img
+                  loading="lazy"
+                  src="album.jpg"
+                  width="600"
+                  height="600"
+                  alt="Monopoly Moves by King"
+                />
+              </div>
+              <h3>Monopoly Moves · King</h3>
+              <p>
+                Monopoly Moves is my favourite album. I love the cover enough to keep it on the
+                desk here. King is usually playing while I work, right up until a programming
+                problem gets hard enough that I want complete silence.
+              </p>
+              <a href="https://open.spotify.com/album/5dkmnSddXf47ZX5IJ4WCtr" target="_blank" rel="noopener"
+                >Open album on Spotify</a
+              >
+            </div>
+            <div>
+              <p>
+                These are ten tracks I keep going back to, from King and Seedhe Maut to Karan
+                Aujla and KR$NA.
+              </p>
+              <!-- music.js creates one row here for each entry in songs.js. -->
+              <div id="tracks"></div>
+            </div>
+          </div>
+        </section>
+        <section id="cricket" class="spread">
+          <div class="kit">
+            <img src="photos/jersey-124.png" alt="Purple and gold pixel-art KKR jersey with 124 above RISHABH" loading="lazy" width="1254" height="1254" />
+          </div>
+          <div>
+            <small>Cricket · Kolkata Knight Riders</small>
+            <h2>Why KKR?</h2>
+            <p class="lead">
+              I wish I had a good story for this one. I’ve just always wanted Kolkata to win.
+            </p>
+            <p>
+              I’ll watch almost any sport, and usually I want a close finish. The 2024 IPL
+              final is my one big exception. KKR made it look ridiculously easy, and I loved
+              every minute of it.
+            </p>
+            <p>
+              I don’t have one favourite player. Rinku Singh, Harshit Rana, Varun Chakravarthy
+              and Rishabh Pant are four I’ll always make time to watch.
+            </p>
+          </div>
+        </section>
+        <div class="paper">
+          <section id="next">
+            <small>What’s next</small>
+            <h2>Somewhere between curiosity and ambition.</h2>
+            <article>
+              <div>
+                <small>01 · Competitive programming</small>
+                <h3>Getting better at the things I love.</h3>
+              </div>
+              <div>
+                <p>I’d love to represent my college at the ICPC regionals one day. Right now, the part I’m working on is sitting down to solve problems even when there isn’t a contest around the corner.</p>
+                <p>And when I read a solution and think, “How did they even come up with that?”, I want to spend a little longer figuring out what I missed.</p>
+              </div>
+            </article>
+            <article>
+              <div>
+                <small>02 · Development</small>
+                <h3>Building things beyond the classroom.</h3>
+              </div>
+              <div>
+                <p>I’m still pretty new to development. I can find my way around a small project I’ve built, but opening a repository with thousands of files is a different story.</p>
+                <p>I want to get comfortable reading other people’s code, contribute to open source and build things people actually use. Working on the LLM Pipeline Explorer also left me curious about what goes on inside a model. That’s something I’d like to explore beyond my AI and machine learning classes.</p>
+              </div>
+            </article>
+            <article>
+              <div>
+                <small>03 · Fests and camps</small>
+                <h3>Taking on something bigger.</h3>
+              </div>
+              <div>
+                <p>After Go For Gold, I’ve realised how much I enjoy being involved in organising something from the ground up.</p>
+                <p>I’m looking forward to being part of more college fests and camps, taking on bigger responsibilities and meeting people I can learn from.</p>
+                <p>I also have a habit of saying yes to too much. I want to get better at sharing the work and trusting the people I’m working with to do things their own way.</p>
+              </div>
+            </article>
+            <p class="lead">There’s a lot I haven’t figured out yet, and a lot more I haven’t even discovered.</p>
+          </section>
+        </div>
+        <section id="contact">
+          <small>Bengaluru, Karnataka, India</small>
+          <h2>Let’s talk.</h2>
+          <p>Let’s build something together, exchange playlists or spend an unreasonable amount of time discussing cricket.</p>
+          <p>Feel free to reach out, even if it’s just to say hello.</p>
+          <a href="mailto:rishabh124124@gmail.com">rishabh124124@gmail.com</a>
+          <div class="links">
+            <a href="https://github.com/rishabh1240">GitHub</a>
+            <a href="https://www.linkedin.com/in/rishabhagrawal124/">LinkedIn</a>
+            <a href="https://codeforces.com/profile/rishabh124">Codeforces</a>
+            <a href="https://leetcode.com/u/rishabh1240/">LeetCode</a>
+            <a href="Rishabh-Agrawal-Resume.pdf" download>Download résumé</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- The return button appears when the room scrolls out of view. -->
+    <div id="dock" hidden><button id="top">My room</button></div>
+
+    <!-- This temporary layer covers the jump between a room object and a story. -->
+    <div id="iris" hidden></div>
+    <!-- intro.js draws each frame on the canvas and updates the two caption lines. -->
+    <div id="intro" hidden>
+      <canvas></canvas>
+      <div class="scene">
+        <div id="line"></div>
+        <div id="sub"></div>
+      </div>
+      <button id="skip">Skip intro</button>
+      <div id="progress"></div>
+    </div>
+
+    <!-- The Room index and the photo viewer are separate browser dialogs. -->
+    <dialog aria-labelledby="title">
+      <div class="bar">
+        <h3 id="title">Room index</h3>
+        <button id="close" aria-label="Close">×</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <dialog id="viewer" aria-label="Photo viewer">
+      <div class="bar">
+        <button id="zoom" class="chip">Actual size</button>
+        <button id="dismiss" class="chip">Close</button>
+      </div>
+      <div id="imageArea"><img alt="" /></div>
+      <p id="photoTitle"></p>
+    </dialog>
+  </body>
+</html>
